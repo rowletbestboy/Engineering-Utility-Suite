@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Utility Suite</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Grid Pattern -->
+    <div class="background-grid"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <div class="header-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="9" y1="9" x2="15" y2="9"></line>
+                        <line x1="9" y1="15" x2="15" y2="15"></line>
+                        <line x1="9" y1="9" x2="9" y2="15"></line>
+                        <line x1="15" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Engineering Utility Suite</h1>
+                    <p>Computer Engineering Utilities</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="binary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="9" cy="9" r="2"></circle>
+                    <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>
+                </svg>
+                Binary Converter
+            </button>
+            <button class="tab" data-tab="ohms">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                </svg>
+                Ohm's Law
+            </button>
+            <button class="tab" data-tab="units">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m9 11 3-3a2 2 0 0 1 2.828 0l.172.172A2 2 0 0 1 16 12.828V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4.172a2 2 0 0 1 .586-1.414l.172-.172A2 2 0 0 1 7 8l3 3"></path>
+                </svg>
+                Unit Converter
+            </button>
+            <button class="tab" data-tab="logic">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <path d="M7 7h10"></path>
+                    <path d="M7 12h10"></path>
+                    <path d="M7 17h10"></path>
+                </svg>
+                Logic Gates
+            </button>
+            <button class="tab" data-tab="resistor">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2v20"></path>
+                    <path d="M2 12h20"></path>
+                    <circle cx="7" cy="7" r="1"></circle>
+                    <circle cx="17" cy="17" r="1"></circle>
+                </svg>
+                Resistor Colors
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main>
+            <div class="content-card">
+                <!-- Binary Converter -->
+                <div id="binary" class="tool active">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M7 16V4l13 12-13 12V20"></path>
+                            </svg>
+                        </div>
+                        <h2>Binary ↔ Decimal ↔ Hex Converter</h2>
+                    </div>
+
+                    <div class="grid-3">
+                        <div class="input-group">
+                            <label>Binary (Base 2)</label>
+                            <input type="text" id="binary-input" placeholder="10110101">
+                            <small>Only 0 and 1 allowed</small>
+                        </div>
+                        <div class="input-group">
+                            <label>Decimal (Base 10)</label>
+                            <input type="text" id="decimal-input" placeholder="181">
+                            <small>0-9 digits</small>
+                        </div>
+                        <div class="input-group">
+                            <label>Hexadecimal (Base 16)</label>
+                            <input type="text" id="hex-input" placeholder="B5">
+                            <small>0-9, A-F allowed</small>
+                        </div>
+                    </div>
+
+                    <div id="bit-breakdown" class="bit-breakdown" style="display: none;">
+                        <h3>Bit Breakdown</h3>
+                        <div id="bit-container" class="bit-container"></div>
+                    </div>
+
+                    <div class="tool-footer">
+                        <button id="binary-clear" class="btn-secondary">Clear All</button>
+                    </div>
+                </div>
+
+                <!-- Ohm's Law Calculator -->
+                <div id="ohms" class="tool">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                            </svg>
+                        </div>
+                        <h2>Ohm's Law Calculator</h2>
+                    </div>
+
+                    <div class="formulas">
+                        <div class="formula-card">
+                            <p>Voltage</p>
+                            <p class="mono">V = I × R</p>
+                        </div>
+                        <div class="formula-card">
+                            <p>Current</p>
+                            <p class="mono">I = V / R</p>
+                        </div>
+                        <div class="formula-card">
+                            <p>Resistance</p>
+                            <p class="mono">R = V / I</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label>Voltage (V) - Volts</label>
+                            <input type="number" id="voltage-input" placeholder="Enter voltage">
+                        </div>
+                        <div class="input-group">
+                            <label>Current (I) - Amperes</label>
+                            <input type="number" id="current-input" placeholder="Enter current">
+                        </div>
+                        <div class="input-group">
+                            <label>Resistance (R) - Ohms</label>
+                            <input type="number" id="resistance-input" placeholder="Enter resistance">
+                        </div>
+                        <div class="input-group">
+                            <label>Power (P) - Watts</label>
+                            <div id="power-display" class="power-display">—</div>
+                            <small>P = V × I</small>
+                        </div>
+                    </div>
+
+                    <div class="circuit-diagram">
+                        <h3>Circuit Representation</h3>
+                        <div class="circuit">
+                            <div class="circuit-element">
+                                <div id="voltage-circle" class="circle">?</div>
+                                <small>Voltage (V)</small>
+                            </div>
+                            <span class="arrow">→</span>
+                            <div class="circuit-element">
+                                <div id="resistance-rect" class="rectangle">?</div>
+                                <small>Resistance (Ω)</small>
+                            </div>
+                            <span class="arrow">→</span>
+                            <div class="circuit-element">
+                                <div id="current-circle" class="circle">?</div>
+                                <small>Current (A)</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tool-footer">
+                        <button id="ohms-clear" class="btn-secondary">Clear All</button>
+                    </div>
+                </div>
+
+                <!-- Unit Converter -->
+                <div id="units" class="tool">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="m9 11 3-3a2 2 0 0 1 2.828 0l.172.172A2 2 0 0 1 16 12.828V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4.172a2 2 0 0 1 .586-1.414l.172-.172A2 2 0 0 1 7 8l3 3"></path>
+                            </svg>
+                        </div>
+                        <h2>Unit Converter</h2>
+                    </div>
+
+                    <div class="category-buttons">
+                        <button class="category-btn active" data-category="length">Length</button>
+                        <button class="category-btn" data-category="weight">Weight</button>
+                        <button class="category-btn" data-category="temperature">Temperature</button>
+                        <button class="category-btn" data-category="frequency">Frequency</button>
+                        <button class="category-btn" data-category="data">Data</button>
+                    </div>
+
+                    <div class="converter-grid">
+                        <div class="input-group">
+                            <label>From</label>
+                            <select id="from-unit"></select>
+                            <input type="number" id="from-value" placeholder="Enter value">
+                        </div>
+                        <div class="swap-btn">
+                            <button id="swap-units">⇄</button>
+                        </div>
+                        <div class="input-group">
+                            <label>To</label>
+                            <select id="to-unit"></select>
+                            <input type="number" id="to-value" placeholder="Result" readonly>
+                        </div>
+                    </div>
+
+                    <div id="conversion-result" class="conversion-result" style="display: none;"></div>
+                </div>
+
+                <!-- Logic Gate Simulator -->
+                <div id="logic" class="tool">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <path d="M7 7h10"></path>
+                                <path d="M7 12h10"></path>
+                                <path d="M7 17h10"></path>
+                            </svg>
+                        </div>
+                        <h2>Logic Gate Simulator</h2>
+                    </div>
+
+                    <div class="gate-buttons">
+                        <button class="gate-btn active" data-gate="AND">∧ AND</button>
+                        <button class="gate-btn" data-gate="OR">∨ OR</button>
+                        <button class="gate-btn" data-gate="NOT">¬ NOT</button>
+                        <button class="gate-btn" data-gate="NAND">⊼ NAND</button>
+                        <button class="gate-btn" data-gate="NOR">⊽ NOR</button>
+                        <button class="gate-btn" data-gate="XOR">⊕ XOR</button>
+                        <button class="gate-btn" data-gate="XNOR">⊙ XNOR</button>
+                    </div>
+
+                    <div class="logic-simulation">
+                        <div class="logic-inputs">
+                            <div class="input-element">
+                                <label>Input A</label>
+                                <button id="input-a" class="logic-btn">0</button>
+                            </div>
+                            <div id="input-b-container" class="input-element">
+                                <label>Input B</label>
+                                <button id="input-b" class="logic-btn">0</button>
+                            </div>
+                        </div>
+                        <div class="gate-display">
+                            <div id="gate-symbol" class="gate-symbol">∧</div>
+                            <small id="gate-name">AND</small>
+                        </div>
+                        <div class="output-element">
+                            <label>Output</label>
+                            <div id="output-display" class="logic-btn">0</div>
+                        </div>
+                    </div>
+
+                    <div class="expression">
+                        <p id="boolean-expression">Y = A ∧ B = 0 ∧ 0 = 0</p>
+                    </div>
+
+                    <div class="truth-table">
+                        <h3 id="truth-table-title">Truth Table - AND Gate</h3>
+                        <table id="truth-table"></table>
+                    </div>
+                </div>
+
+                <!-- Resistor Color Code -->
+                <div id="resistor" class="tool">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20"></path>
+                                <path d="M2 12h20"></path>
+                                <circle cx="7" cy="7" r="1"></circle>
+                                <circle cx="17" cy="17" r="1"></circle>
+                            </svg>
+                        </div>
+                        <h2>Resistor Color Code Calculator</h2>
+                    </div>
+
+                    <div class="resistor-visual">
+                        <div class="resistor-body">
+                            <div id="band1" class="band"></div>
+                            <div id="band2" class="band"></div>
+                            <div id="multiplier-band" class="band"></div>
+                            <div id="tolerance-band" class="band"></div>
+                        </div>
+                        <div class="resistance-display">
+                            <p id="resistance-value">1.00 kΩ</p>
+                            <small id="tolerance-value">±5% Tolerance</small>
+                        </div>
+                    </div>
+
+                    <div class="band-selectors">
+                        <div class="band-group">
+                            <label>1st Band (Digit)</label>
+                            <div id="band1-buttons" class="color-buttons"></div>
+                        </div>
+                        <div class="band-group">
+                            <label>2nd Band (Digit)</label>
+                            <div id="band2-buttons" class="color-buttons"></div>
+                        </div>
+                        <div class="band-group">
+                            <label>3rd Band (Multiplier)</label>
+                            <div id="multiplier-buttons" class="color-buttons"></div>
+                        </div>
+                        <div class="band-group">
+                            <label>4th Band (Tolerance)</label>
+                            <div id="tolerance-buttons" class="color-buttons"></div>
+                        </div>
+                    </div>
+
+                    <div class="calculation">
+                        <h3>Resistance Calculation</h3>
+                        <p id="calculation-formula">(1 × 10 + 0) × 100 = 1.00 kΩ ±5%</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>Sergrudolf • Engineering Utility Suite • Built for Computer Engineers</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,858 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'JetBrains Mono', monospace;
+    background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #020617 100%);
+    color: #f1f5f9;
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Background Grid Pattern */
+.background-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: radial-gradient(ellipse 80% 50% at 50% 50%, black, transparent);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Container */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* Header */
+header {
+    padding: 3rem 0 2rem;
+    border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+    backdrop-filter: blur(8px);
+    background: rgba(15, 23, 42, 0.5);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-icon {
+    padding: 0.5rem;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 0.5rem;
+    color: #10b981;
+}
+
+h1 {
+    font-size: 2.25rem;
+    font-weight: 600;
+    color: #f1f5f9;
+    margin-bottom: 0.25rem;
+}
+
+header p {
+    color: rgba(16, 185, 129, 0.6);
+    font-size: 0.875rem;
+}
+
+/* Navigation Tabs */
+.tabs {
+    display: flex;
+    gap: 0.5rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+    backdrop-filter: blur(8px);
+    background: rgba(15, 23, 42, 0.3);
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.5rem;
+    background: rgba(30, 41, 59, 0.5);
+    color: #cbd5e1;
+    border: 1px solid rgba(16, 185, 129, 0.1);
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-size: 0.875rem;
+}
+
+.tab:hover {
+    background: rgba(30, 41, 59, 0.8);
+    color: #f1f5f9;
+}
+
+.tab.active {
+    background: #10b981;
+    color: #020617;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+.tab svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Main Content */
+main {
+    padding: 2rem 0 4rem;
+}
+
+.content-card {
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Tool Styles */
+.tool {
+    display: none;
+}
+
+.tool.active {
+    display: block;
+}
+
+.tool-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.tool-icon {
+    padding: 0.5rem;
+    background: rgba(16, 185, 129, 0.1);
+    border-radius: 0.5rem;
+    color: #10b981;
+}
+
+.tool h2 {
+    font-size: 1.5rem;
+    color: #f1f5f9;
+}
+
+/* Input Groups */
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+.input-group label {
+    display: block;
+    color: #10b981;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 0.5rem;
+    color: #f1f5f9;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.125rem;
+    transition: all 0.2s;
+}
+
+.input-group input::placeholder {
+    color: #64748b;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: #10b981;
+    box-shadow: 0 0 0 1px #10b981;
+}
+
+.input-group small {
+    color: #64748b;
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+/* Power Display */
+.power-display {
+    padding: 0.75rem 1rem;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 0.5rem;
+    color: #10b981;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.125rem;
+    min-height: 3rem;
+    display: flex;
+    align-items: center;
+}
+
+/* Grid Layouts */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Formulas */
+.formulas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.formula-card {
+    padding: 1rem;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 0.5rem;
+    text-align: center;
+}
+
+.formula-card p:first-child {
+    color: #10b981;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.mono {
+    color: #f1f5f9;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Circuit Diagram */
+.circuit-diagram {
+    padding: 1.5rem;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 0.5rem;
+    margin-top: 2rem;
+}
+
+.circuit-diagram h3 {
+    color: #10b981;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+.circuit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.circuit-element {
+    text-align: center;
+}
+
+.circle {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    background: rgba(16, 185, 129, 0.2);
+    border: 2px solid #10b981;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #10b981;
+    margin-bottom: 0.5rem;
+}
+
+.rectangle {
+    width: 5rem;
+    height: 5rem;
+    background: rgba(51, 65, 85, 0.8);
+    border: 2px solid #10b981;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #10b981;
+    margin-bottom: 0.5rem;
+}
+
+.arrow {
+    color: #10b981;
+    font-size: 1.5rem;
+}
+
+/* Category Buttons */
+.category-buttons {
+    margin-bottom: 2rem;
+}
+
+.category-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background: rgba(30, 41, 59, 0.5);
+    color: #cbd5e1;
+    border: 1px solid rgba(16, 185, 129, 0.1);
+    transition: all 0.2s;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.category-btn:hover {
+    background: rgba(30, 41, 59, 0.8);
+    color: #f1f5f9;
+}
+
+.category-btn.active {
+    background: #10b981;
+    color: #020617;
+}
+
+/* Converter Grid */
+.converter-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1.5rem;
+    align-items: end;
+    margin-bottom: 2rem;
+}
+
+.swap-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.swap-btn button {
+    padding: 0.75rem;
+    background: rgba(51, 65, 85, 0.8);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 0.5rem;
+    color: #10b981;
+    transition: all 0.2s;
+}
+
+.swap-btn button:hover {
+    background: rgba(51, 65, 85, 1);
+}
+
+/* Conversion Result */
+.conversion-result {
+    padding: 1rem;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 0.5rem;
+    text-align: center;
+    color: #f1f5f9;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Gate Buttons */
+.gate-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.gate-btn {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    background: rgba(30, 41, 59, 0.5);
+    color: #cbd5e1;
+    border: 1px solid rgba(16, 185, 129, 0.1);
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.gate-btn:hover {
+    background: rgba(30, 41, 59, 0.8);
+    color: #f1f5f9;
+}
+
+.gate-btn.active {
+    background: #10b981;
+    color: #020617;
+}
+
+/* Logic Simulation */
+.logic-simulation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.input-element,
+.output-element {
+    text-align: center;
+}
+
+.input-element label,
+.output-element label {
+    display: block;
+    color: #10b981;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.logic-btn {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 0.5rem;
+    border: 2px solid #475569;
+    background: rgba(51, 65, 85, 0.8);
+    color: #f1f5f9;
+    font-size: 1.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.logic-btn.active {
+    background: #10b981;
+    border-color: #10b981;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+}
+
+.gate-display {
+    text-align: center;
+}
+
+.gate-symbol {
+    width: 6rem;
+    height: 6rem;
+    border-radius: 0.5rem;
+    background: rgba(51, 65, 85, 0.8);
+    border: 2px solid #10b981;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: #10b981;
+    margin-bottom: 0.5rem;
+}
+
+.gate-display small {
+    color: #64748b;
+}
+
+/* Expression */
+.expression {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.expression p {
+    color: #64748b;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.expression .mono {
+    color: #f1f5f9;
+    font-size: 1.125rem;
+}
+
+/* Truth Table */
+.truth-table {
+    padding: 1.5rem;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 0.5rem;
+    overflow-x: auto;
+}
+
+.truth-table h3 {
+    color: #10b981;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+#truth-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+#truth-table th,
+#truth-table td {
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+}
+
+#truth-table th {
+    color: #10b981;
+    font-size: 0.875rem;
+}
+
+#truth-table td {
+    color: #f1f5f9;
+}
+
+#truth-table tr.highlight {
+    background: rgba(16, 185, 129, 0.2);
+}
+
+#truth-table td.output-1 {
+    color: #10b981;
+}
+
+/* Resistor Visual */
+.resistor-visual {
+    padding: 2rem;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 0.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.resistor-body {
+    width: 400px;
+    height: 6rem;
+    background: linear-gradient(to right, #fef3c7, #fde68a, #fef3c7);
+    border-radius: 0.75rem;
+    position: relative;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    margin-bottom: 2rem;
+}
+
+.band {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 2rem;
+    border-right: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+#band1 { left: 4rem; }
+#band2 { left: 6.5rem; }
+#multiplier-band { left: 9rem; }
+#tolerance-band { right: 4rem; }
+
+.resistance-display {
+    text-align: center;
+}
+
+#resistance-value {
+    color: #f1f5f9;
+    font-size: 2.25rem;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 0.5rem;
+}
+
+#tolerance-value {
+    color: #64748b;
+}
+
+/* Band Selectors */
+.band-selectors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.band-group label {
+    display: block;
+    color: #10b981;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.color-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.color-btn {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.2s;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.color-btn:hover {
+    transform: scale(1.02);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.color-btn.selected {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.4);
+    transform: scale(1.05);
+}
+
+.color-sample {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Calculation */
+.calculation {
+    padding: 1rem;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 0.5rem;
+    text-align: center;
+}
+
+.calculation h3 {
+    color: #10b981;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.calculation p {
+    color: #10b981;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.calculation .mono {
+    color: #f1f5f9;
+}
+
+/* Bit Breakdown */
+.bit-breakdown {
+    padding: 1.5rem;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 0.5rem;
+    margin-top: 2rem;
+}
+
+.bit-breakdown h3 {
+    color: #10b981;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+.bit-container {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.bit-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 3.75rem;
+}
+
+.bit-digit {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem 0.5rem 0 0;
+    text-align: center;
+    font-size: 1.125rem;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.bit-digit.bit-1 {
+    background: #10b981;
+    color: #020617;
+}
+
+.bit-digit.bit-0 {
+    background: rgba(51, 65, 85, 0.8);
+    color: #64748b;
+}
+
+.bit-power {
+    width: 100%;
+    padding: 0.25rem 0.5rem;
+    background: rgba(51, 65, 85, 0.5);
+    text-align: center;
+    font-size: 0.75rem;
+    color: #64748b;
+    border-left: 1px solid rgba(16, 185, 129, 0.2);
+    border-right: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.bit-value {
+    width: 100%;
+    padding: 0.25rem 0.5rem;
+    background: rgba(51, 65, 85, 0.5);
+    border-radius: 0 0 0.5rem 0.5rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: #10b981;
+    border-left: 1px solid rgba(16, 185, 129, 0.2);
+    border-right: 1px solid rgba(16, 185, 129, 0.2);
+    border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* Tool Footer */
+.tool-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 2rem;
+}
+
+.btn-secondary {
+    padding: 0.75rem 1.5rem;
+    background: rgba(51, 65, 85, 0.8);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 0.5rem;
+    color: #cbd5e1;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: rgba(51, 65, 85, 1);
+    color: #f1f5f9;
+}
+
+/* Footer */
+footer {
+    margin-top: 3rem;
+    padding-bottom: 2rem;
+    text-align: center;
+}
+
+footer p {
+    color: rgba(16, 185, 129, 0.4);
+    font-size: 0.875rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    header {
+        padding: 2rem 0 1.5rem;
+    }
+
+    h1 {
+        font-size: 1.875rem;
+    }
+
+    .tabs {
+        padding: 1.5rem 0;
+    }
+
+    .tab {
+        padding: 0.5rem 1rem;
+        font-size: 0.75rem;
+    }
+
+    main {
+        padding: 1.5rem 0 3rem;
+    }
+
+    .content-card {
+        padding: 1.5rem;
+    }
+
+    .grid-2,
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .converter-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .swap-btn {
+        order: 1;
+        justify-content: center;
+    }
+
+    .logic-simulation {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .circuit {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .resistor-body {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .band-selectors {
+        grid-template-columns: 1fr;
+    }
+
+    .gate-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .gate-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .formulas {
+        grid-template-columns: 1fr;
+    }
+}
